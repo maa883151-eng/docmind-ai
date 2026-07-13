@@ -2,7 +2,7 @@
 
 > A retrieval-augmented chatbot that answers questions from a documentation set — cited, not hallucinated.
 
-**Live demo:** _(added after deploy)_
+**Live demo:** [docmind-ai-lake.vercel.app](https://docmind-ai-lake.vercel.app)
 
 ## What it does
 
