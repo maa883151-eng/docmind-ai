@@ -97,101 +97,106 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 dark:bg-zinc-950">
-      <header className="border-b border-zinc-200 dark:border-zinc-800 px-6 py-4">
-        <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">DocMind AI</h1>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">
-          Ask questions about a documentation set — answers are retrieved and cited, not hallucinated.
-        </p>
-      </header>
-
+    <div className="flex flex-1 flex-col bg-[#0b0b11] text-zinc-100">
       <div className="flex flex-1 overflow-hidden">
-        <aside className="hidden md:flex w-72 flex-col border-r border-zinc-200 dark:border-zinc-800 p-4 overflow-y-auto">
+        <aside className="hidden md:flex w-80 flex-col border-r border-white/[0.06] p-6 overflow-y-auto">
+          <div className="flex items-center gap-2.5 mb-8">
+            <div className="h-8 w-8 rounded-[9px] bg-gradient-to-br from-violet-500 to-blue-500" />
+            <p className="text-[15px] font-semibold text-zinc-50">DocMind AI</p>
+          </div>
+
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Knowledge base</h2>
+            <h2 className="text-[11px] font-semibold tracking-wider text-zinc-500">KNOWLEDGE BASE</h2>
             <button
               onClick={() => setShowAddDoc((s) => !s)}
-              className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
+              className="rounded-full bg-white/[0.08] px-2.5 py-1 text-[11px] font-semibold text-zinc-200 hover:bg-white/[0.12]"
             >
-              {showAddDoc ? "Cancel" : "+ Add doc"}
+              {showAddDoc ? "Cancel" : "+ Add"}
             </button>
           </div>
 
           {showAddDoc && (
-            <div className="mb-4 flex flex-col gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 p-3">
+            <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3.5">
               <input
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="Title"
-                className="rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-1 text-sm"
+                className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500"
               />
               <textarea
                 value={newContent}
                 onChange={(e) => setNewContent(e.target.value)}
                 placeholder="Paste document text…"
                 rows={4}
-                className="rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-2 py-1 text-sm"
+                className="rounded-lg border border-white/[0.08] bg-white/[0.04] px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500"
               />
-              {addDocError && <p className="text-xs text-red-600">{addDocError}</p>}
+              {addDocError && <p className="text-xs text-red-400">{addDocError}</p>}
               <button
                 onClick={addDoc}
-                className="rounded bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm py-1.5 hover:opacity-90"
+                className="rounded-lg bg-gradient-to-r from-violet-500 to-blue-500 text-white text-sm font-medium py-1.5 hover:opacity-90"
               >
                 Save document
               </button>
-              <p className="text-[11px] text-zinc-400">
+              <p className="text-[11px] text-zinc-500">
                 Demo storage — added docs live for this server instance only.
               </p>
             </div>
           )}
 
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col gap-2.5">
             {docs.map((d) => (
-              <li key={d.id} className="rounded-lg border border-zinc-200 dark:border-zinc-800 p-2">
-                <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">{d.title}</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2">{d.preview}</p>
+              <li
+                key={d.id}
+                className="rounded-[14px] border border-white/[0.07] bg-white/[0.04] p-3.5"
+              >
+                <p className="text-[13px] font-semibold text-zinc-100">{d.title}</p>
+                <p className="mt-1 text-[11.5px] text-zinc-500 line-clamp-2">{d.preview}</p>
               </li>
             ))}
           </ul>
         </aside>
 
         <main className="flex flex-1 flex-col overflow-hidden">
-          <div className="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-4">
+          <div className="flex-1 overflow-y-auto px-10 py-8 flex flex-col gap-5">
+            <div>
+              <h1 className="text-2xl font-semibold text-zinc-50">Ask about Orbit</h1>
+              <p className="mt-1 text-[13.5px] text-zinc-500">
+                Answers are retrieved from your docs and cited — never guessed.
+              </p>
+            </div>
+
             {messages.length === 0 && (
-              <div className="flex flex-col gap-2">
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">Try asking:</p>
-                <div className="flex flex-wrap gap-2">
-                  {SUGGESTIONS.map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => ask(s)}
-                      className="rounded-full border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-sm text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900"
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-2">
+                {SUGGESTIONS.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => ask(s)}
+                    className="rounded-full border border-white/[0.1] px-3.5 py-1.5 text-sm text-zinc-300 hover:bg-white/[0.06]"
+                  >
+                    {s}
+                  </button>
+                ))}
               </div>
             )}
 
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div
-                  className={`max-w-xl rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
+                  className={`max-w-xl rounded-2xl px-4.5 py-3 text-sm whitespace-pre-wrap ${
                     m.role === "user"
-                      ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                      : "bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200"
+                      ? "bg-gradient-to-r from-violet-500 to-blue-500 text-white"
+                      : "border border-white/[0.08] bg-white/[0.05] text-zinc-100"
                   }`}
                 >
                   {m.text}
                   {m.role === "assistant" && (m.sources?.length ?? 0) > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-1.5">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
                       {m.mode && (
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
                             m.mode === "claude"
-                              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
-                              : "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"
+                              ? "bg-emerald-400/15 text-emerald-300"
+                              : "bg-amber-400/15 text-amber-300"
                           }`}
                         >
                           {m.mode === "claude" ? "Claude" : "Demo mode"}
@@ -200,7 +205,7 @@ export default function Home() {
                       {m.sources!.map((s) => (
                         <span
                           key={s.id}
-                          className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-600 dark:text-zinc-400"
+                          className="rounded-full bg-violet-500/[0.18] px-2.5 py-0.5 text-[10px] font-medium text-violet-300"
                         >
                           {s.title}
                         </span>
@@ -213,7 +218,7 @@ export default function Home() {
 
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-2.5 text-sm text-zinc-400">
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.05] px-4.5 py-3 text-sm text-zinc-500">
                   Thinking…
                 </div>
               </div>
@@ -226,21 +231,23 @@ export default function Home() {
               e.preventDefault();
               ask(input);
             }}
-            className="border-t border-zinc-200 dark:border-zinc-800 p-4 flex gap-2"
+            className="p-6 flex gap-3"
           >
-            <input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about pricing, auth, the API, billing…"
-              className="flex-1 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-zinc-400"
-            />
-            <button
-              type="submit"
-              disabled={loading || !input.trim()}
-              className="rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-5 py-2 text-sm font-medium disabled:opacity-40"
-            >
-              Send
-            </button>
+            <div className="flex flex-1 items-center gap-3 rounded-full border border-white/[0.1] bg-white/[0.05] pl-5 pr-1.5 py-1.5">
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask about pricing, auth, the API, billing…"
+                className="flex-1 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 outline-none"
+              />
+              <button
+                type="submit"
+                disabled={loading || !input.trim()}
+                className="rounded-full bg-gradient-to-r from-violet-500 to-blue-500 text-white px-5 py-2 text-sm font-semibold disabled:opacity-40"
+              >
+                Send
+              </button>
+            </div>
           </form>
         </main>
       </div>
