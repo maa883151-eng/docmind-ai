@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getIndex } from "@/lib/store";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+
+// Writes go into the shared in-memory index for the life of the serverless
+// instance, so POST is rate limited per-IP to curb anyone spamming content
+// into it.
+const RATE_LIMIT = { limit: 10, windowMs: 60_000 }; // 10 requests/min
 
 export async function GET() {
   const docs = getIndex()
@@ -9,6 +15,21 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const rate = checkRateLimit(`documents:${getClientIp(request)}`, RATE_LIMIT);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again shortly." },
+      {
+        status: 429,
+        headers: {
+          "Retry-After": String(rate.retryAfterSeconds),
+          "X-RateLimit-Limit": String(rate.limit),
+          "X-RateLimit-Remaining": String(rate.remaining),
+        },
+      }
+    );
+  }
+
   const body = await request.json().catch(() => null);
   const title = typeof body?.title === "string" ? body.title.trim() : "";
   const content = typeof body?.content === "string" ? body.content.trim() : "";
